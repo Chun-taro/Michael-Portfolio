@@ -1,5 +1,6 @@
 import React from 'react';
 import './App.css';
+import StarfieldBackground from './components/StarfieldBackground';
 import Hero from './components/Hero';
 import About from './components/About';
 import Experience from './components/Experience';
@@ -9,6 +10,8 @@ import Contact from './components/Contact';
 function App() {
   return (
     <div className="app-wrapper">
+      <StarfieldBackground />
+
       {/* WCAG Skip to Main Content Link for Keyboard and Screen Reader users */}
       <a href="#main-content" className="skip-link">
         Skip to main content
