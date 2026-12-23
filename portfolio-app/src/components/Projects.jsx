@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import './Projects.css';
 
 // Optimized WebP Project Screenshots
@@ -310,8 +311,8 @@ const Projects = () => {
         </div>
       </div>
 
-      {/* Project Detail / Lightbox Modal */}
-      {selectedProject && (
+      {/* Project Detail / Lightbox Modal rendered in document.body portal */}
+      {selectedProject && createPortal(
         <div
           className="project-modal-overlay"
           onClick={() => setSelectedProject(null)}
@@ -387,7 +388,8 @@ const Projects = () => {
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );

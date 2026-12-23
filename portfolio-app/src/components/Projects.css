@@ -418,13 +418,14 @@
 .project-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.82);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
+  overflow-y: auto;
   z-index: 9999;
   animation: fadeInModal 0.2s ease-out;
 }
@@ -432,8 +433,9 @@
 .project-modal-card {
   width: 100%;
   max-width: 720px;
-  max-height: 90vh;
+  max-height: calc(100vh - 3rem);
   overflow-y: auto;
+  margin: auto;
   background: #141419;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 20px;
