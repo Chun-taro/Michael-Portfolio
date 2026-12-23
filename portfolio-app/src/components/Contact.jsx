@@ -10,6 +10,17 @@ const Contact = () => {
   });
   const [isSending, setIsSending] = useState(false);
   const [statusMessage, setStatusMessage] = useState(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('michaelangeloangeles0@gmail.com');
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      setCopiedEmail(false);
+    }
+  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -72,13 +83,26 @@ const Contact = () => {
           </p>
           
           <div className="contact-info">
-            <a href="mailto:michaelangeloangeles0@gmail.com" className="info-item">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              <span>michaelangeloangeles0@gmail.com</span>
-            </a>
+            <div className="email-pill-group">
+              <a href="mailto:michaelangeloangeles0@gmail.com" className="info-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>michaelangeloangeles0@gmail.com</span>
+              </a>
+              <button
+                type="button"
+                className="copy-email-btn"
+                onClick={handleCopyEmail}
+                aria-label="Copy email address to clipboard"
+              >
+                {copiedEmail ? 'Copied!' : 'Copy'}
+              </button>
+              <span className="sr-only" aria-live="polite">
+                {copiedEmail ? 'Email address copied to clipboard' : ''}
+              </span>
+            </div>
             
             <div className="info-item">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
