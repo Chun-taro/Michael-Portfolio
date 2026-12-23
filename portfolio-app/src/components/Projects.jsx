@@ -8,6 +8,8 @@ import buksuMedClinicImg from '../Images/BukSU Medical Clinic.webp';
 import buksuMedAppImg from '../Images/BukSU Medical Clinic App.webp';
 import dineMultiTenancyImg from '../Images/Dine Multi Tenancy.webp';
 import nationalBlackGuideImg from '../Images/National Black Guide Wordpress.webp';
+import aiYellowBoxImg from '../Images/AI Yellow Box Monitoring.webp';
+import researchTrackerImg from '../Images/Research Tracker.webp';
 
 const PROJECTS = [
   {
@@ -87,8 +89,7 @@ const PROJECTS = [
     title: "AI-Powered Yellow Box Zone Violation Monitoring System",
     category: "AI & Computer Vision",
     filterGroup: "AI & CV",
-    visualCode: "cv2.detectViolation(zone='yellow_box', stop_time>threshold)",
-    visualLabel: "Real-Time Computer Vision Pipeline",
+    image: aiYellowBoxImg,
     description: "An intelligent computer vision system utilizing Python and OpenCV to detect Multicab stop-time and yellow box zone violations, automating traffic enforcement in real time.",
     highlights: [
       "Real-time vehicle tracking and yellow-box zone dwell-time calculation.",
@@ -102,8 +103,7 @@ const PROJECTS = [
     title: "Research Tracker",
     category: "Academic Web App",
     filterGroup: "Full-Stack",
-    visualCode: "SELECT * FROM proposals WHERE status = 'approved' ORDER BY milestone",
-    visualLabel: "Academic Research & Milestone Portal",
+    image: researchTrackerImg,
     description: "An application engineered to track, manage, and monitor academic research projects, faculty proposals, and milestones efficiently.",
     highlights: [
       "Centralized tracking for academic research proposals and progress milestones.",
